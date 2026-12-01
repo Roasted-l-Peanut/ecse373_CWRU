@@ -1,0 +1,5 @@
+{
+  "robot": "TrashBot",
+  "phase": "travel_to_bin_via_aisle",
+  "error": "Simulation stopped during navigation"
+}

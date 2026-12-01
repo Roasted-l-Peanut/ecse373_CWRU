@@ -1,6 +1,13 @@
 # Autonomous Recycling and Trash Sorting Robots
 
-## Overview
+## Team Members
+
+Zach Blue - Worked on the hardware and coppelia sim design
+Tim Ng - Worked on the computer vision software as well as predicting object position
+Mika Sridhar - Worked on the navigation and inverse kinematics software
+Vivian Chuang - Integrated the software together, debugging to connect different files
+
+## Introduction
 
 This project implements a dual-robot recycling and trash sorting system in CoppeliaSim. Two mobile robots, **RecycleBot** and **TrashBot**, work together to identify, collect, and sort objects transported along a conveyor belt.
 
@@ -8,15 +15,15 @@ The system combines computer vision, autonomous navigation, obstacle avoidance, 
 
 Both robots operate independently using multiprocessing.
 
-## Project Structure
+## Approach
 
-```text
-project/
-│
-├── main.py       # coordinates both robots and their tasks
-├── navigate.py   # autonomous navigation and obstacle avoidance
-└── vision.py     # conveyor belt object detection and localization
-```
+The system is divided into three main components:
+
+1. **Vision:** Detects objects on the conveyor belt and estimates their world positions.
+2. **Navigation:** Moves each robot toward its assigned pickup or drop-off location while avoiding obstacles.
+3. **Coordination:** Manages robot states and coordinates navigation and pickup operations.
+
+The Python scripts communicate with CoppeliaSim through the ZeroMQ Remote API. Lua scripts handle the lower-level picker behavior and robot state management.
 
 ### `main.py` — Robot Coordination
 
@@ -44,7 +51,8 @@ Responsibilities:
 - Sends wheel velocity commands to the robot through CoppeliaSim
 - Determines when the robot has reached its target
 
-The navigation system uses LiDAR data for obstacle avoidance rather than relying on the known positions of individual obstacles.
+The navigation system uses LiDAR data for obstacle avoidance rather than relying on the known positions of individual obstacles. We used attraction and repulsion maps as we did in class to help the robot interact with
+randomly moving obstacles like Bill.
 
 ### `vision.py` — Conveyor Belt Vision
 
@@ -61,106 +69,15 @@ Responsibilities:
 
 The vision system provides the object location information needed for the robots to approach and collect items.
 
-## System Architecture
+## Results
+[![Video Title](https://img.youtube.com/vi/HOdvGXCcrpc/0.jpg)](https://www.youtube.com/watch?v=HOdvGXCcrpc)
 
-The system is divided into three main components:
+We initially wanted to measure performance in terms of number of items correctly sorted. Then, due to time
+restricitons, we ended up measuring performance by how many inacuracies were in each bucket. In the last fiew
+iterations and final product we ended up with 100% of items in the bin being correctly sorted and _______
 
-1. **Vision:** Detects objects on the conveyor belt and estimates their world positions.
-2. **Navigation:** Moves each robot toward its assigned pickup or drop-off location while avoiding obstacles.
-3. **Coordination:** Manages robot states and coordinates navigation and pickup operations.
+## Conclusion
 
-The Python scripts communicate with CoppeliaSim through the ZeroMQ Remote API. Lua scripts handle the lower-level picker behavior and robot state management.
-
-## Requirements
-
-### Software
-- CoppeliaSim
-- Python 3.11 or compatible version
-- A configured CoppeliaSim scene containing both robots, the conveyor belt, cameras, and sensors
-
-### Python Libraries
-
-Install the required Python packages:
-
-```bash
-pip install numpy scipy opencv-python
-pip install coppeliasim-zmqremoteapi-client
-pip install ultralytics
-```
-
-The vision system also requires the YOLO model weights and any configuration files referenced by the code.
-
-## CoppeliaSim Setup
-
-Before running the Python scripts:
-
-1. Open the project scene in CoppeliaSim.
-2. Confirm that RecycleBot and TrashBot are present.
-3. Confirm that the conveyor belt, cameras, and LiDAR sensors are configured.
-4. Ensure that the Lua scripts required for navigation and picking are attached to the appropriate objects.
-5. Verify that the object paths used in `main.py` match the scene hierarchy.
-6. Start the simulation.
-
-The Python scripts depend on the expected CoppeliaSim object paths, including:
-
-- `/RecycleBot`
-- `/TrashBot`
-- `/RecycleBotPicker`
-- `/TrashBotPicker`
-- `/RecyclePark`
-- `/TrashPark`
-- `/RecycleBin`
-- `/TrashBin`
-- `/RecyclePickupPark`
-- `/TrashPickupPark`
-- `/hoku_script`
-
-The exact paths must match the names in the CoppeliaSim scene.
-
-## Running the Project
-
-1. Open the CoppeliaSim scene.
-2. Start the simulation.
-3. Activate the Python environment containing the required dependencies.
-4. Run the main script from the project directory:
-
-```bash
-python main.py
-```
-
-The main script launches both robots in separate processes. The vision system detects conveyor belt objects while the robots navigate and perform their assigned pickup and drop-off tasks.
-
-## Robot Workflow
-
-Each robot follows a general task sequence:
-
-1. Waits for the simulation and picker controller to become ready.
-2. Navigates to the designated pickup location.
-3. Coordinates with the picker controller to collect an item.
-4. Travels to the assigned drop-off location.
-5. Releases the item into the appropriate bin.
-6. Returns to the pickup area.
-7. Repeats the process as new items become available.
-
-RecycleBot and TrashBot execute these tasks independently, allowing both robots to operate simultaneously.
-
-## Communication
-
-The system uses the following communication methods:
-
-| Component | Communication |
-|---|---|
-| Python and CoppeliaSim | ZeroMQ Remote API |
-| Python and robot navigation scripts | CoppeliaSim Lua script calls |
-| Python and picker controllers | Lua controller functions |
-| Vision and picker controllers | Detection data passed through Lua functions |
-| Robot processes | Python multiprocessing |
-
-## Notes
-
-- The CoppeliaSim scene must be running before the Python system can operate.
-- Object paths and script function names must match the simulation.
-- YOLO model weights must be available at the paths specified in the vision code.
-- Both robots share the same general navigation and coordination logic, with robot-specific scene handles and targets.
-- Navigation and pickup behavior depend on the corresponding Lua scripts being configured correctly.
+During implementation we ran into some limitations due to what our computer can handle. In the future,
+expansions could play with using more active obstacles like Bill and faster movement of the robot in order to collect all of the items that go on the conveyor belt. Additionally, the navigation code could be altered to have more filters in order to create smoother interactions between the robot and obstacles.
 
