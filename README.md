@@ -74,7 +74,7 @@ The vision system provides the object location information needed for the robots
 
 We initially wanted to measure performance in terms of number of items correctly sorted. Then, due to time
 restricitons, we ended up measuring performance by how many inacuracies were in each bucket. In the last fiew
-iterations and final product we ended up with 100% of items in the bin being correctly sorted and _______
+iterations and final product we ended up with 100% of items in the bin being correctly sorted and missing around 60% of the items depending on the run.
 
 ## Conclusion
 
