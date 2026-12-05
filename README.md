@@ -52,7 +52,7 @@ Responsibilities:
 - Determines when the robot has reached its target
 
 The navigation system uses LiDAR data for obstacle avoidance rather than relying on the known positions of individual obstacles. We used attraction and repulsion maps as we did in class to help the robot interact with
-randomly moving obstacles like Bill.
+randomly moving obstacles like Bill. The strategies used here reflect the force map which we learned in class with additional specific changes to re-orient the robot. Lastly due to Bill we wanted the min obstacle distance to be pretty close to zero. However, when we experimented with that, the trash cans started to interfere with the arrival of the robot at the track point. Therefore we originally experimented with removing specific obstacles but resulted in finding the best value for the min_thresh.
 
 ### `vision.py` — Conveyor Belt Vision
 
@@ -67,14 +67,22 @@ Responsibilities:
 - Sends detection information to the corresponding Lua controller
 - Displays the camera feed and detection results
 
-The vision system provides the object location information needed for the robots to approach and collect items.
+The vision system provides the object location information needed for the robots to approach and collect items. We used calculations from our computer vision class to locate the item being picked up. We also used computer vision as our extension from class topics to recognize recyclable and trash items as they travel along the conveyor belt.
 
 ## Results
 [![Video Title](https://img.youtube.com/vi/HOdvGXCcrpc/0.jpg)](https://www.youtube.com/watch?v=HOdvGXCcrpc)
 
 We initially wanted to measure performance in terms of number of items correctly sorted. Then, due to time
-restricitons, we ended up measuring performance by how many inacuracies were in each bucket. In the last fiew
-iterations and final product we ended up with 100% of items in the bin being correctly sorted and missing around 60% of the items depending on the run.
+restricitons, we ended up measuring performance by how many inacuracies were in each bucket.
+
+
+|  | Missed Items | Iteration Time |
+| --- | --- | --- |
+| 1 Robot | 80% | 3 mins |
+| 2 Robots - In Progress | 60% | 1 min|
+| 2 Robots Final | 55% | 40 secs |
+
+
 
 ## Conclusion
 
